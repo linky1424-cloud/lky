@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌈 心理特质探索 · MBTI 问答</title>
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+  <!-- ✨ 浮动装饰粒子 -->
+  <div class="floating-particles">
+    <span class="particle" style="left:10%;top:15%;animation-delay:0s;font-size:24px;">🧠</span>
+    <span class="particle" style="left:85%;top:20%;animation-delay:1.2s;font-size:20px;">💫</span>
+    <span class="particle" style="left:20%;top:70%;animation-delay:2.5s;font-size:18px;">🌟</span>
+    <span class="particle" style="left:75%;top:75%;animation-delay:0.8s;font-size:22px;">💭</span>
+    <span class="particle" style="left:50%;top:10%;animation-delay:1.8s;font-size:16px;">✨</span>
+    <span class="particle" style="left:5%;top:50%;animation-delay:3s;font-size:20px;">🎯</span>
+    <span class="particle" style="left:92%;top:55%;animation-delay:2s;font-size:18px;">🌙</span>
+    <span class="particle" style="left:35%;top:85%;animation-delay:0.5s;font-size:16px;">💡</span>
+    <span class="particle" style="left:65%;top:5%;animation-delay:2.2s;font-size:14px;">⭐</span>
+  </div>
+
+  <div class="container">
+    <!-- ========== 欢迎页面 ========== -->
+    <div id="welcome-screen" class="screen active">
+      <div class="welcome-content">
+        <div class="welcome-icon">🧠</div>
+        <h1>✨ 心理特质探索 ✨</h1>
+        <p class="welcome-description">
+          🌱 通过 50 道科学设计的问题，精准发现你独特的性格密码。<br>
+          每个问题请选择最符合你的选项，没有对错之分——<br>
+          让我们一起探索真实的自己吧！
+        </p>
+        <div class="welcome-meta">
+          <span>📋 共 50 题</span>
+          <span>⏱️ 约需 10-12 分钟</span>
+          <span>🎯 16 种人格类型</span>
+        </div>
+        <button id="start-btn" class="btn-primary">🚀 开始探索</button>
+      </div>
+    </div>
+
+    <!-- ========== 答题页面 ========== -->
+    <div id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <div class="progress-info">
+          <span id="question-number">1</span> / <span id="total-questions">20</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="dimension-tag" id="dimension-tag">🎯 E / I</div>
+      </div>
+      <div class="question-area" id="question-area">
+        <p class="question-text" id="question-text"></p>
+      </div>
+      <div class="options-area" id="options-area"></div>
+      <div class="nav-buttons">
+        <button id="prev-btn" class="btn-secondary" disabled>◀ 上一题</button>
+        <button id="next-btn" class="btn-primary" disabled>下一题 ▶</button>
+      </div>
+    </div>
+
+    <!-- ========== 结果页面 ========== -->
+    <div id="result-screen" class="screen">
+      <div class="result-content">
+        <div class="result-avatar" id="result-avatar"></div>
+        <div class="result-icon" id="result-icon">🧠</div>
+        <h1 id="result-title">🎉 你的性格类型</h1>
+        <div class="result-type" id="result-type">ENFP</div>
+
+        <!-- 结果图表 -->
+        <div class="result-chart" id="result-chart">
+          <div class="dimension-bar" data-dim="EI">
+            <div class="dim-label"><span class="left-label">E</span><span class="right-label">I</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
+          </div>
+          <div class="dimension-bar" data-dim="SN">
+            <div class="dim-label"><span class="left-label">S</span><span class="right-label">N</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
+          </div>
+          <div class="dimension-bar" data-dim="TF">
+            <div class="dim-label"><span class="left-label">T</span><span class="right-label">F</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
+          </div>
+          <div class="dimension-bar" data-dim="JP">
+            <div class="dim-label"><span class="left-label">J</span><span class="right-label">P</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
+          </div>
+        </div>
+
+        <!-- 性格描述 -->
+        <p class="result-description" id="result-description"></p>
+
+        <!-- 🎯 职业建议 -->
+        <div class="result-section">
+          <div class="section-title">💼 适合你的职业方向</div>
+          <div class="careers-area" id="result-careers"></div>
+        </div>
+
+        <!-- ✨ 人格特质 -->
+        <div class="result-section">
+          <div class="section-title">🌈 你的人格特质</div>
+          <div class="traits-area" id="result-traits"></div>
+        </div>
+
+        <!-- ⚖️ 优势与劣势 -->
+        <div class="result-section">
+          <div class="section-title">⚡ 优势 · 劣势</div>
+          <div class="attrs-grid">
+            <div class="attrs-col">
+              <div class="attrs-col-title">💪 优势</div>
+              <div class="strengths-area" id="result-strengths"></div>
+            </div>
+            <div class="attrs-col">
+              <div class="attrs-col-title">🌱 成长空间</div>
+              <div class="weaknesses-area" id="result-weaknesses"></div>
+            </div>
+          </div>
+        </div>
+
+        <button id="restart-btn" class="btn-primary">🔄 重新测试</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
